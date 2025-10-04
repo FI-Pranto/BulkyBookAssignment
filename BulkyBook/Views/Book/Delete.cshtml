@@ -1,0 +1,30 @@
+﻿@model Book
+
+<h2 class="mb-4">Delete Book</h2>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<form method="post" class="p-4 border rounded bg-light">
+    <input asp-for="Id" type="hidden" />
+
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" readonly />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Author" class="form-label"></label>
+        <input asp-for="Author" class="form-control" readonly />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Price" class="form-label"></label>
+        <input asp-for="Price" class="form-control" readonly />
+    </div>
+
+    <button type="submit" class="btn btn-danger">Confirm Delete</button>
+    <a asp-controller="Book" asp-action="Index" class="btn btn-secondary">Back to Index</a>
+</form>

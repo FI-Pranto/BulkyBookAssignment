@@ -1,0 +1,35 @@
+﻿@model Book
+
+<h2 class="mb-4">Book Details</h2>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<div class="card p-4 shadow-sm">
+    <dl class="row">
+        <dt class="col-sm-2">
+            <label asp-for="Title"></label>
+        </dt>
+        <dd class="col-sm-10">
+            @Model.Title
+        </dd>
+
+        <dt class="col-sm-2">
+            <label asp-for="Author"></label>
+        </dt>
+        <dd class="col-sm-10">
+            @Model.Author
+        </dd>
+
+        <dt class="col-sm-2">
+            <label asp-for="Price"></label>
+        </dt>
+        <dd class="col-sm-10">
+            @Model.Price
+        </dd>
+    </dl>
+</div>
+
+<a asp-controller="Book" asp-action="Index" class="btn btn-secondary mt-3">Back to Index</a>
